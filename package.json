@@ -2,9 +2,9 @@
   "name": "smithy-mcp-server",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "pnpm@10.28.1",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26 <27"
   },
   "scripts": {
     "build": "pnpm --filter @smithy-mcp/functions run build && pnpm --filter @smithy-mcp/ingestion run build && pnpm --filter @smithy-mcp/cdk run build",
@@ -21,11 +21,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.2.0",
-    "eslint": "^10.8.1",
-    "globals": "^17.11.0",
-    "prettier": "^3.9.6",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.70.0"
+    "typescript-eslint": "^8.74.0"
   }
 }

@@ -48,8 +48,8 @@ The workload region contains the documentation bucket, S3 Vectors bucket/index, 
 
 ## Prerequisites
 
-- Node.js 22 (the root package requires `>=22 <23`) and Corepack.
-- pnpm **10.28.1**, pinned by `packageManager` and CI.
+- Node.js 26 (the root package requires `>=26 <27`) and Corepack.
+- pnpm **10.34.9**, pinned by `packageManager` and CI.
 - Docker with BuildKit for image builds and CDK Docker image assets.
 - Git and pandoc for a local ingestion run. The ingestion image pins pandoc 3.6.4 and installs Git itself.
 - AWS CLI v2 and AWS credentials only for bootstrap, deployment, AWS-backed local runs, or operations.
@@ -84,7 +84,7 @@ From the repository root:
 
 ```bash
 corepack enable
-corepack prepare pnpm@10.28.1 --activate
+corepack prepare pnpm@10.34.9 --activate
 pnpm install --frozen-lockfile
 pnpm quality       # prettier check, ESLint, and TypeScript checks
 pnpm test          # functions, ingestion, and CDK tests
@@ -385,7 +385,7 @@ Dependabot opens grouped updates every Monday at 09:00 UTC for pnpm production/d
 For manual JavaScript updates:
 
 ```bash
-corepack prepare pnpm@10.28.1 --activate
+corepack prepare pnpm@10.34.9 --activate
 pnpm outdated -r
 pnpm update -r
 pnpm install --frozen-lockfile
