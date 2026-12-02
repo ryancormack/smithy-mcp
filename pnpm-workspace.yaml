@@ -1,2 +1,11 @@
 packages:
   - 'packages/*'
+
+# typescript-eslint declares an optional peer on @typescript/native >=7.1 (the
+# future TS 7 JS API). We use the TS 6 API via the `typescript` alias instead,
+# so the 7.0 binary satisfying `tsc` is expected to not match that range.
+peerDependencyRules:
+  ignoreMissing:
+    - '@typescript/native'
+  allowedVersions:
+    '@typescript-eslint/typescript-estree>@typescript/native': '*'

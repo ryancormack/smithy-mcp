@@ -91,6 +91,8 @@ pnpm test          # functions, ingestion, and CDK tests
 pnpm build         # build all three packages
 ```
 
+TypeScript 7 (`@typescript/native`) provides the `tsc` used for typechecking and builds. The `typescript` dependency is aliased to `@typescript/typescript6` because typescript-eslint needs the TypeScript 6 JS API, which TypeScript 7 does not ship. Drop the alias once typescript-eslint supports TypeScript 7.
+
 To synthesize both environments without AWS lookups, copy the ignored context file, replace only placeholders, and run:
 
 ```bash
