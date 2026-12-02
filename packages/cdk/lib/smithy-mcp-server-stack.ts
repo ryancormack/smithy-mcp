@@ -129,7 +129,7 @@ export class SmithyMcpServerStack extends cdk.Stack {
     const payloadHashFunction = new lambda.Function(this, 'PayloadHashFunction', {
       functionName: `${props.resourcePrefix}-payload-hash`,
       description: 'Adds the content SHA-256 required for signed Lambda URL POST requests',
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.X86_64,
       handler: 'index.handler',
       timeout: cdk.Duration.seconds(5),

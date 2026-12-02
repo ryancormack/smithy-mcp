@@ -287,10 +287,10 @@ export function createApp(
       const server = createMcpServer(config, services);
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
-        enableJsonResponse: true,
         // Host/origin validation is performed by the Express middleware above,
         // after the OAC-pinned viewer host replaces the Lambda URL origin host.
-        enableDnsRebindingProtection: false
+        // The transport's own DNS rebinding protection is deprecated and off by default.
+        enableJsonResponse: true
       });
       let closed = false;
       const close = async () => {
