@@ -4,11 +4,13 @@ ARG PANDOC_VERSION=3.6.4
 ARG PANDOC_SHA256_AMD64=5def6e1ff535e397becce292ee97767a947306150b9fb1488003b67ac3417c5e
 ARG PANDOC_SHA256_ARM64=ad5cf63fe0420388d9ec513f02d03e061477b786d11a328164dce8ad7387b8bd
 ARG TARGETARCH
+ARG PNPM_VERSION=10.34.9
 
 WORKDIR /workspace
 RUN dnf install -y gzip tar \
     && dnf clean all \
-    && corepack enable
+    && npm install --global "pnpm@${PNPM_VERSION}" \
+    && pnpm --version
 
 RUN case "${TARGETARCH}" in \
       amd64) pandoc_arch="amd64"; pandoc_sha="${PANDOC_SHA256_AMD64}" ;; \
